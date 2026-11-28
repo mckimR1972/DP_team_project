@@ -83,13 +83,17 @@ Gradle Wrapper가 지정된 Gradle과 테스트 라이브러리를 받으므로 
 
 | 문서 | 내용 |
 | --- | --- |
-| [docs/fix-life-game-changes.md](docs/fix-life-game-changes.md) | 기본 오류 3가지 수정, 회귀 테스트 32개와 수정 전후 결과 |
-| [docs/feature-color-gen-changes.md](docs/feature-color-gen-changes.md) | 세대에 따른 셀 색 순환 기능의 변경 기록 |
-| [docs/color-gen-redraw-lag.md](docs/color-gen-redraw-lag.md) | 색 순환 중 화면 갱신 지연: 문제 상황, 원인, 해결 방안 |
-| [docs/capture-templates.md](docs/capture-templates.md) | 영역 캡처와 템플릿 배치 기능: 사용법, 구조와 설계 패턴, 검증, 다른 기능과의 연계 |
-| [docs/capture/README.md](docs/capture/README.md) | 캡처 기능 명세·설계 결정·타 기능 접점·테스트 케이스·개별/합본 도식 PDF와 추적표 |
-| [docs/fix-single-step-halt.md](docs/fix-single-step-halt.md) | 실행 중 Tick(Single Step)이 멈추지 않는 문제: 원인, 수정, 다른 방법, 수정 전후 테스트 |
-| [docs/FREEZING.md](docs/FREEZING.md) | Freezing(영역 고정) 기능: 사용법, State 패턴, 다른 기능과 연결되는 부분, 추가한 패턴과 이유, 검증 |
+| [docs/usecase-overview.png](docs/usecase-overview.png) | 전체 시스템 유스케이스 다이어그램: 원본 유스케이스와 여섯 확장 기능의 유스케이스(이름 끝 `(E)`)와 관계 |
+| [docs/original-improvements.md](docs/original-improvements.md) | 원본 코드 대비 개선 사항: 기능 오류 수정, 구조 개선, 설계 개선, 원본 기능의 JUnit 테스트와 원본에서의 결과 |
+| [docs/color-gen/color-gen.md](docs/color-gen/color-gen.md) | 세대에 따른 셀 색 순환 기능: 요구사항과 유스케이스, 바뀐 코드, 패턴, 설계 결정과 대안, 테스트 |
+| [docs/color-gen/color-gen.md 4.4절](docs/color-gen/color-gen.md#44-판-전체를-다시-그리는-방법-화면-갱신-지연) | 색 순환 중 화면 갱신 지연: 문제 상황, 원인, 해결 방안 |
+| [docs/capture/capture.md](docs/capture/capture.md) | 캡처 기능 명세·GoF·UML·연산 계약·대표 테스트 |
+| [docs/capture/README.md](docs/capture/README.md) | 캡처 기능·설계 결정·통합·전체 테스트·도식과 검증 근거를 모은 상세 문서 |
+| [docs/freezing/freezing.md](docs/freezing/freezing.md) | 영역별 세대 고정(Freezing) 기능: 요구사항과 유스케이스, 바뀐 코드, UML 다이어그램, 패턴과 설계 결정, 테스트 |
+| [docs/statistics/statistics.md](docs/statistics/statistics.md) | 게임 통계 조회 기능: 기능 명세, 바뀐 코드, 구조와 동작, 패턴과 설계 결정, 테스트 |
+| [docs/sound-effects/sound-effects.md](docs/sound-effects/sound-effects.md) | 음향 효과 기능: 기능 요약, 기존 코드와 비교, 패턴과 대안, 테스트 |
+| [docs/drag-drawing/draw-cells-by-dragging.md](docs/drag-drawing/draw-cells-by-dragging.md) | 드래그 그리기 기능: 유스케이스와 명세, 바뀐 코드, 다른 기능과 맞물린 부분, 테스트 |
+| [docs/README.md](docs/README.md) | 문서 전체 목차 |
 
 ## GitHub 사용 규칙 (팀 공통)
 
@@ -114,7 +118,7 @@ Gradle Wrapper가 지정된 Gradle과 테스트 라이브러리를 받으므로 
 2. 작업을 조각으로 나눠, 조각마다 테스트를 통과시킨 뒤 커밋한다.
 
    ```sh
-   git add src/com/holub/life/Universe.java test/com/holub/life/UniverseColorTest.java
+   git add src/com/holub/life/Universe.java test/color-gen/com/holub/life/UniverseColorTest.java
    git commit -m "feat: Color 메뉴 추가"
    ```
 
@@ -145,7 +149,7 @@ Gradle Wrapper가 지정된 Gradle과 테스트 라이브러리를 받으므로 
 ### 코드
 
 - **JUnit 테스트에서만 쓰이는 메서드나 필드를 실제 게임 코드(`src/`)에 절대 넣지 않는다.** 테스트는 게임이 실제로 쓰는 메서드만으로 검증하고, 테스트 도우미 코드는 `test/`에만 둔다. 그렇게 검증하기 어렵다면 테스트용 코드를 넣지 말고, 설계 문제로 보고 팀과 먼저 논의한다.
-- 기존 Life Game 기능은 원본과 똑같이 동작해야 한다. 새 기능은 사용자가 켰을 때만 동작하게 하고, 기본 상태는 원본과 같게 둔다.
+- 기존 Life Game 기능은 원본과 똑같이 동작해야 한다. 새 기능은 사용자가 켰을 때만 동작하게 하고, 기본 상태는 원본과 같게 둔다. 음향 효과만은 예외로, 게임을 시작하면 켜져 있고 Sound 메뉴의 Off로 끈다. 소리가 나도 셀의 생사와 진행은 원본과 같다.
 
 ### 올리지 않는 파일
 

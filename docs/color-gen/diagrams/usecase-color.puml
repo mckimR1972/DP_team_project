@@ -1,0 +1,35 @@
+@startuml usecase-color
+skinparam monochrome true
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName "Malgun Gothic"
+skinparam usecaseBackgroundColor #F1F1F1
+left to right direction
+
+actor "사용자" as User
+
+rectangle "Life Game" {
+  usecase "Switch Color Mode(E)" as Mode
+  usecase "Run / Halt Game" as Run
+  usecase "Step One Generation" as Step
+
+  usecase Advance as "Advance Generation
+--
+extension points
+세대 확정 후"
+
+  usecase "Recolor Cells by Age(E)" as Recolor
+}
+
+User -- Mode
+User -- Run
+User -- Step
+
+Run ..> Advance : <<include>>
+Step ..> Advance : <<include>>
+Advance <.. Recolor : <<extend>>
+note top on link
+  condition: {색 순환이 켜져 있음}
+  extension point: 세대 확정 후
+end note
+@enduml
